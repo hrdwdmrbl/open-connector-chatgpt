@@ -1,0 +1,27 @@
+# Local installations and build products
+node_modules/
+dist/
+coverage/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Private runtime state
+.env
+.env.*
+data/
+auth/
+credentials/
+sessions/
+session.json
+cookies.*
+auth.json
+*.db
+*.db-*
+*.sqlite*
+*.log
+*.pem
+*.key
+*.p12
+*.har
