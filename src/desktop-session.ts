@@ -1,12 +1,14 @@
-import type { BrowserAccount, BrowserResult } from "./browser-policy.ts";
+import type { BrowserAccount } from "./browser-policy.ts";
+import type { BrowserResult } from "./types.ts";
 
+import { ProviderRequestError, providerFetch } from "@oomol-lab/open-connector/provider";
 import { spawn } from "node:child_process";
 import { lstat, readFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { z } from "zod";
-import { ProviderRequestError, providerFetch, providerResponseError, runProviderRequest } from "../provider-runtime.ts";
 import { browserAccount, historyUrl } from "./browser-policy.ts";
+import { providerResponseError, runProviderRequest } from "./support.ts";
 
 const authSchema = z.object({ auth_mode: z.literal("chatgpt"), tokens: z.object({ access_token: z.string().min(1) }) });
 const rpcSchema = z.object({

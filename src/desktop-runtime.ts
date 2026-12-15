@@ -1,13 +1,20 @@
-import type { TransitFileWriter } from "../../core/types.ts";
-import type { ProviderRuntimeHandler } from "../provider-executors.ts";
-import type { BrowserResult } from "./browser-policy.ts";
 import type { HistoryConversation } from "./runtime.ts";
+import type { ProviderRuntimeHandler, TransitFileWriter } from "./types.ts";
+import type { BrowserResult } from "./types.ts";
 
-import { optionalBoolean, optionalInteger, optionalNumber, optionalString, requiredRecord } from "../../core/cast.ts";
-import { ProviderRequestError, providerInputError, requiredInputString } from "../provider-runtime.ts";
+import { ProviderRequestError } from "@oomol-lab/open-connector/provider";
 import { desktopSession } from "./desktop-session.ts";
 import { DesktopStore } from "./desktop-store.ts";
 import { chatgptHandlers, conversationMessages, conversationSummary } from "./runtime.ts";
+import {
+  optionalBoolean,
+  optionalInteger,
+  optionalNumber,
+  optionalString,
+  providerInputError,
+  requiredInputString,
+  requiredRecord,
+} from "./support.ts";
 
 export interface DesktopContext {
   directory?: string;

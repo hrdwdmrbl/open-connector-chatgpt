@@ -1,10 +1,10 @@
-import type { BrowserResult } from "./browser-policy.ts";
+import type { BrowserResult } from "./types.ts";
 
+import { ProviderRequestError } from "@oomol-lab/open-connector/provider";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { ProviderRequestError } from "../provider-runtime.ts";
 import { desktopHandlers } from "./desktop-runtime.ts";
 import { DesktopStore } from "./desktop-store.ts";
 

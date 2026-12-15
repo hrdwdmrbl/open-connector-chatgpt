@@ -1,8 +1,6 @@
-import type { ProviderDefinition } from "../../core/types.ts";
+import type { ProviderDefinition } from "./types.ts";
 
 import { chatgptActions } from "./actions.ts";
-
-export const nodeOnly = true;
 
 export const provider: ProviderDefinition = {
   service: "chatgpt",

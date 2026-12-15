@@ -1,5 +1,5 @@
-import { optionalRecord, requiredRecord, requiredString } from "../../core/cast.ts";
-import { ProviderRequestError } from "../provider-runtime.ts";
+import { ProviderRequestError } from "@oomol-lab/open-connector/provider";
+import { optionalRecord, requiredRecord, requiredString } from "./support.ts";
 
 /** Limit caller-controlled URLs to the three read operations used by this provider. */
 export function historyUrl(value: string): string {
@@ -39,11 +39,6 @@ export function historyUrl(value: string): string {
     if (/%(?:2f|5c|25)/i.test(path)) return invalid();
   } else return invalid();
   return url.href;
-}
-
-export interface BrowserResult {
-  accountId: string;
-  data: Record<string, unknown>;
 }
 
 export interface BrowserAccount {

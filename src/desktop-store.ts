@@ -1,12 +1,13 @@
 import type { HistoryConversation, HistoryMessage } from "./runtime.ts";
 
+import { ProviderRequestError } from "@oomol-lab/open-connector/provider";
 import { createHash, randomUUID } from "node:crypto";
 import { lstatSync, mkdirSync, chmodSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, parse, resolve, sep } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { z } from "zod";
-import { ProviderRequestError, providerInputError } from "../provider-runtime.ts";
+import { providerInputError } from "./support.ts";
 
 export const desktopDirectory: string = join(homedir(), ".local/share/open-connector/chatgpt-desktop");
 const idSchema = z.string().regex(/^[a-zA-Z0-9_-]+$/);

@@ -1,7 +1,7 @@
-import type { TransitFileWriter } from "../../core/types.ts";
-import type { ProviderRuntimeHandler } from "../provider-executors.ts";
-import type { BrowserResult } from "./browser-policy.ts";
+import type { ProviderRuntimeHandler, TransitFileWriter } from "./types.ts";
+import type { BrowserResult } from "./types.ts";
 
+import { ProviderRequestError, providerFetch } from "@oomol-lab/open-connector/provider";
 import {
   optionalBoolean,
   optionalInteger,
@@ -10,9 +10,7 @@ import {
   optionalString,
   requiredRecord,
   requiredString,
-} from "../../core/cast.ts";
-import { assertPublicHttpUrl } from "../../core/request.ts";
-import { ProviderRequestError, providerFetch } from "../provider-runtime.ts";
+} from "./support.ts";
 
 export interface ChatGPTContext {
   read: (path: string) => Promise<BrowserResult>;
@@ -205,10 +203,10 @@ export const chatgptHandlers: Record<string, ProviderRuntimeHandler<ChatGPTConte
     const result = await context.read(
       `files/download/${encodeURIComponent(attachment.id.replaceAll("#", "*"))}?conversation_id=${encodeURIComponent(conversationId)}`,
     );
-    const url = assertPublicHttpUrl(requiredString(result.data.download_url, "download URL"), {
-      fieldName: "download URL",
-      createError: (message) => new ProviderRequestError(400, message),
-    });
+    // Both download paths use the SDK's guarded providerFetch, including DNS and redirect checks.
+    const url = URL.parse(requiredString(result.data.download_url, "download URL"));
+    if (!url || url.protocol !== "https:" || url.username || url.password)
+      throw new ProviderRequestError(400, "download URL must be a valid URL");
     const response = context.downloadFile
       ? await context.downloadFile(url, result.accountId)
       : await providerFetch(url, { signal: context.signal });

@@ -25,3 +25,4 @@ auth.json
 *.key
 *.p12
 *.har
+*.tgz

@@ -1,7 +1,6 @@
-import type { ActionDefinition } from "../../core/types.ts";
+import type { ActionDefinition } from "./types.ts";
 
-import { s } from "../../core/json-schema.ts";
-import { defineProviderAction } from "../../core/provider-definition.ts";
+import { defineProviderAction, s } from "@oomol-lab/open-connector/provider";
 
 const conversation = s.requiredObject("Conversation metadata from ChatGPT.", {
   id: s.string(),
